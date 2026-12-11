@@ -1,0 +1,79 @@
+Step 1: Open the Ubuntu Terminal
+
+Step 2: Install Java
+sudo apt update
+sudo apt install default-jdk -y
+
+java -version
+javac -version
+
+Step 3: Create a Folder for the Experiment
+mkdir SocketProgramming
+cd SocketProgramming
+
+Step 4: Perform TCP Socket Programming
+
+nano TCPServer.java
+
+  code: 
+  import java.net.*;
+  import java.io.*;
+
+  public class TCPServer {
+      public static void main(String[] args) throws Exception {
+          ServerSocket server = new ServerSocket(5000);
+
+          System.out.println("Server waiting for client...");
+
+          Socket socket = server.accept();
+
+          DataInputStream in =
+              new DataInputStream(socket.getInputStream());
+
+          DataOutputStream out =
+              new DataOutputStream(socket.getOutputStream());
+
+          String msg = in.readUTF();
+          System.out.println("Client: " + msg);
+
+          out.writeUTF("Hello from TCP Server");
+
+          socket.close();
+          server.close();
+      }
+  }
+
+nano TCPClient.java
+
+  code:
+  import java.net.*;
+  import java.io.*;
+
+  public class TCPClient {
+      public static void main(String[] args) throws Exception {
+          Socket socket = new Socket("localhost", 5000);
+
+          DataInputStream in =
+              new DataInputStream(socket.getInputStream());
+
+          DataOutputStream out =
+              new DataOutputStream(socket.getOutputStream());
+
+          out.writeUTF("Hello from TCP Client");
+
+          String msg = in.readUTF();
+          System.out.println("Server: " + msg);
+
+          socket.close();
+      }
+  }
+
+Step 5: Compile the TCP Server and Client
+javac TCPServer.java TCPClient.java
+
+Step 6: Run the TCP Server
+java TCPServer
+
+Step 7: Open a New Terminal and Run the TCP Client
+java TCPClient
+

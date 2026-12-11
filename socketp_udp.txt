@@ -1,0 +1,114 @@
+Step 1: Open the Ubuntu Terminal
+
+Step 2: Install Java
+sudo apt update
+sudo apt install default-jdk -y
+
+java -version
+javac -version
+
+Step 3: Create a Folder for the Experiment
+mkdir SocketProgramming
+cd SocketProgramming
+
+Step 4: Perform UDP Socket Programming
+
+nano UDPServer.java
+
+  code: 
+    import java.net.*;
+
+    public class UDPServer {
+        public static void main(String[] args) throws Exception {
+
+            DatagramSocket socket = new DatagramSocket(6000);
+
+            byte[] receiveData = new byte[1024];
+
+            DatagramPacket receivePacket =
+                new DatagramPacket(receiveData, receiveData.length);
+
+            System.out.println("UDP Server waiting...");
+
+            socket.receive(receivePacket);
+
+            String msg = new String(
+                receivePacket.getData(), 0,
+                receivePacket.getLength()
+            );
+
+            System.out.println("Client: " + msg);
+
+            String reply = "Hello from UDP Server";
+            byte[] sendData = reply.getBytes();
+
+            DatagramPacket sendPacket =
+                new DatagramPacket(
+                    sendData,
+                    sendData.length,
+                    receivePacket.getAddress(),
+                    receivePacket.getPort()
+                );
+
+            socket.send(sendPacket);
+
+            socket.close();
+        }
+    }
+
+nano UDPClient.java
+
+  code:
+    import java.net.*;
+
+    public class UDPClient {
+        public static void main(String[] args) throws Exception {
+
+            DatagramSocket socket = new DatagramSocket();
+
+            InetAddress address =
+                InetAddress.getByName("localhost");
+
+            String msg = "Hello from UDP Client";
+            byte[] sendData = msg.getBytes();
+
+            DatagramPacket sendPacket =
+                new DatagramPacket(
+                    sendData,
+                    sendData.length,
+                    address,
+                    6000
+                );
+
+            socket.send(sendPacket);
+
+            byte[] receiveData = new byte[1024];
+
+            DatagramPacket receivePacket =
+                new DatagramPacket(
+                    receiveData,
+                    receiveData.length
+                );
+
+            socket.receive(receivePacket);
+
+            String reply = new String(
+                receivePacket.getData(), 0,
+                receivePacket.getLength()
+            );
+
+            System.out.println("Server: " + reply);
+
+            socket.close();
+        }
+    }
+
+Step 5: Compile the UDP Server and Client
+javac UDPServer.java UDPClient.java
+
+Step 6: Run the UDP Server
+java UDPServer
+
+Step 7: Open a New Terminal and Run the UDP Client
+java UDPClient
+

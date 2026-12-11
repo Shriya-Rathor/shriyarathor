@@ -1,0 +1,141 @@
+TITLE: FILE TRANSFER AND ACCESS USING FTP IN UBUNTU LINUX
+
+AIM:
+To install FTP and perform different file operations using FTP.
+
+SOFTWARE REQUIREMENTS:
+1. Ubuntu Linux
+2. vsftpd FTP Server
+3. FTP Client
+
+OUTCOME:
+To perform FTP operations and configure the vsftpd.conf file.
+--------------------------------------------------
+STEP 1: UPDATE UBUNTU
+sudo apt update
+--------------------------------------------------
+STEP 2: INSTALL THE FTP SERVER
+Install vsftpd: sudo apt install vsftpd -y
+Install the FTP client: sudo apt install ftp -y
+--------------------------------------------------
+STEP 3: CHECK FTP SERVER STATUS
+Execute: sudo systemctl status vsftpd
+If it is not running, start it: sudo systemctl start vsftpd
+Enable it to start automatically: sudo systemctl enable vsftpd
+--------------------------------------------------
+STEP 4: CONFIGURE THE FTP SERVER
+Open the configuration file: sudo nano /etc/vsftpd.conf
+Find the following settings and ensure they are configured as shown:
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+
+Explanation:
+
+1. anonymous_enable=NO , Disables anonymous FTP login.
+2. local_enable=YES , Allows local Ubuntu users to log in.
+3. write_enable=YES , Allows file uploading and modification.
+
+Save the file:
+1. Press Ctrl + O. 2. Press Enter. 3. Press Ctrl + X.
+Restart the FTP server:
+sudo systemctl restart vsftpd
+--------------------------------------------------
+STEP 5: CREATE AN FTP USER
+Create a separate user for this experiment: sudo adduser ftpuser
+Enter a password when prompted and complete the remaining details.
+This user will be used to access the FTP server.
+--------------------------------------------------
+STEP 6: CREATE A SAMPLE FILE
+Execute:
+cd ~
+echo "Hello, this is my FTP experiment." > hello.txt
+Check whether the file exists: ls
+--------------------------------------------------
+STEP 7: CONNECT TO THE FTP SERVER
+Execute:  ftp 127.0.0.1
+Enter the following credentials:
+Username: ftpuser
+Password: Your FTP user password
+If successful, you will see:
+ftp>
+You are now connected to the FTP server.
+--------------------------------------------------
+STEP 8: PERFORM FTP OPERATIONS
+1. DISPLAY REMOTE DIRECTORY
+Command: pwd
+Purpose: Displays the current remote directory.
+
+2. LIST REMOTE FILES
+Command: ls
+Purpose: Displays files available on the remote FTP server.
+
+3. UPLOAD A FILE USING PUT
+Command: put hello.txt
+Purpose: Uploads the local file to the remote FTP directory.
+
+4. DOWNLOAD A FILE USING GET
+Command: get hello.txt
+Purpose: Downloads the remote file to the local directory.
+
+5. CREATE A DIRECTORY
+Command: mkdir hello
+Purpose: Creates a directory named hello on the FTP server.
+
+6. DELETE A FILE
+Command: delete hello.txt
+Purpose: Deletes a file from the remote FTP server.
+
+7. REMOVE A DIRECTORY
+Command: rmdir hello
+Purpose: Removes the specified remote directory. It must be empty.
+
+8. DISCONNECT FROM FTP
+Command: disconnect or bye
+--------------------------------------------------
+STEP 9: VERIFY FILE TRANSFER
+After disconnecting from FTP, execute:
+ls
+You should see the downloaded hello.txt file in your local directory.
+To reconnect to the FTP server:
+ftp 127.0.0.1
+Check the remote directory:
+ls
+--------------------------------------------------
+STEP 10: OPTIONAL SECURITY OPERATION
+The chattr +i command prevents unwanted modifications and deletions of a file.
+Command:
+sudo chattr +i hello.txt
+This makes the file immutable.
+To remove this protection later, execute:
+sudo chattr -i hello.txt
+Perform this optional operation after completing the file-transfer demonstrations.
+--------------------------------------------------
+
+STEP 12: IMPORTANT VIVA QUESTIONS
+
+1. What is FTP?
+2. What is the full form of FTP?
+3. What is vsftpd?
+4. What is the use of the vsftpd.conf file?
+5. What is the default FTP control port?
+6. What is the purpose of the get command?
+7. What is the purpose of the put command?
+8. What is the difference between FTP and SFTP?
+9. What is anonymous FTP?
+10. What is the use of chattr +i?
+--------------------------------------------------
+FTP COMMANDS: QUICK REFERENCE
+
+open       - Connect to FTP server
+ls         - List remote files
+pwd        - Show remote directory
+put        - Upload a file
+get        - Download a file
+delete     - Delete a remote file
+mkdir      - Create a directory
+rmdir      - Remove a directory
+disconnect - Disconnect from FTP
+bye        - Exit FTP
+--------------------------------------------------
+SECURITY NOTE: FTP transmits credentials and data without encryption. Use 127.0.0.1 for this local laboratory experiment. Do not expose this FTP server to the public internet.

@@ -1,0 +1,31 @@
+sudo apt-get update 
+sudo apt-get install wireshark 
+
+Experiment 4
+1.	sudo apt install wireshark -y
+2.	sudo dpkg-reconfigure wireshark-common (Select Yes using the arrow keys and press Enter. - If you don't get this prompt, configure it using 2.)
+
+3.	sudo usermod -aG wireshark $USER (whoami)  
+4.	Restart Ubuntu
+5.	Wireshark
+6.	Select network interface – eth0, Double-click it to start capturing packets.
+7.	Open another terminal and execute: ping google.com
+    Let it run and then ctrl c to stop , return to wireshark 
+8.	Apply display filters 
+    green is TCP traffic, dark blue is DNS traffic, light blue is UDP traffic, and black identifies TCP packets with problems for example, they could have been delivered out-of-order.
+    Filter	Purpose
+    icmp	Displays ICMP packets (ping)
+    tcp	    Displays TCP packets
+    udp	    Displays UDP packets
+    dns	    Displays DNS packets
+    http	Displays HTTP packets
+    https	Displays HTTPS traffic where identifiable
+    ip	    Displays IPv4 packets
+    ipv6	Displays IPv6 packets
+    arp	    Displays ARP packets
+    ftp	    Displays FTP packets
+    dhcp	Displays DHCP packets
+    tls 	Displays TLS protocol packets
+    ssh 	Displays SSH packets
+    smtp	Displays SMTP packets
+

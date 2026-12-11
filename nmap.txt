@@ -1,0 +1,116 @@
+EXPERIMENT NO. 7
+
+TITLE: PERFORM NETWORK DISCOVERY USING DISCOVERY TOOLS (NMAP, MRTG)
+AIM:
+To perform network discovery using tools such as Nmap and MRTG.
+INTRODUCTION:
+Network discovery is the process of identifying devices, services and resources on a network.
+It helps map out the network structure and understand the devices and their interconnections.
+Tools like Nmap and MRTG are commonly used for network discovery.
+--------------------------------------------------
+
+PART A: USING NMAP FOR NETWORK DISCOVERY
+
+Nmap (Network Mapper) is a powerful tool used for network discovery and security auditing.
+
+STEP 1: INSTALL NMAP
+sudo apt update
+Install Nmap: sudo apt install nmap -y
+--------------------------------------------------
+STEP 2: CHECK NMAP INSTALLATION
+nmap --version
+--------------------------------------------------
+STEP 3: SCAN A NETWORK
+run: ip -4 addr
+To discover devices on a network, execute:
+nmap -sn 192.168.1.0/24 (use ip addr of the system)
+This command performs a ping scan of all devices in the 192.168.1.0/24 network.
+--------------------------------------------------
+STEP 4: PERFORM PORT SCANNING
+To discover open ports on a device, execute:
+nmap -p 1-65535 192.168.1.1
+This command scans all ports on the device with IP address 192.168.1.1.
+--------------------------------------------------
+STEP 5: SERVICE AND VERSION DETECTION
+To detect services and their versions running on a device, execute:
+nmap -sV 192.168.1.1
+This command identifies the services and their versions.
+--------------------------------------------------
+STEP 6: OPERATING SYSTEM DETECTION
+To detect the operating system running on a host, execute:
+nmap -O 192.168.1.1
+This command attempts to identify the operating system of the target device.
+--------------------------------------------------
+STEP 7: NETWORK TOPOLOGY MAPPING
+To generate scan results in XML format, execute:
+nmap -oX scan_results.xml 192.168.1.0/24
+This command saves the scan results in an XML file
+The results can be visualized using tools like Zenmap or other network visualization tools.
+--------------------------------------------------
+PART B: USING MRTG FOR NETWORK MONITORING AND DISCOVERY
+MRTG (Multi Router Traffic Grapher) is primarily used for monitoring network traffic. It helps visualize traffic and devices through graphs.
+
+STEP 1: INSTALL MRTG
+Open the Ubuntu terminal and execute: sudo apt install mrtg
+--------------------------------------------------
+STEP 2: CONFIGURE MRTG
+MRTG uses SNMP (Simple Network Management Protocol) to collect data from routers, switches and other network devices.
+First, configure SNMP on the devices.
+Generate the MRTG configuration using:
+cfgmaker public@192.168.1.1 > /etc/mrtg.cfg
+Replace 192.168.1.1 with the IP address of your device.
+--------------------------------------------------
+STEP 3: MONITOR NETWORK TRAFFIC
+MRTG creates graphs of network traffic to help visualize network activity.
+Generate the HTML index file using:
+indexmaker /etc/mrtg.cfg > /var/www/html/mrtg/index.html
+Open the generated index.html file in a browser to view the traffic graphs.
+--------------------------------------------------
+IMPORTANT VIVA QUESTIONS:
+1. What is network discovery?
+2. What is Nmap?
+3. What is the full form of Nmap?
+4. What is MRTG?
+5. What is the full form of MRTG?
+6. What is the use of the -sn option in Nmap?
+7. What is port scanning?
+8. What is the use of the -sV option?
+9. What is the use of the -O option?
+10. What is SNMP?
+11. What is the purpose of network topology mapping?
+12. What is the use of Zenmap?
+--------------------------------------------------
+IMPORTANT COMMANDS: QUICK REFERENCE
+
+sudo apt install nmap -y
+- Installs Nmap.
+
+nmap --version
+- Displays Nmap version.
+
+nmap -sn 192.168.1.0/24
+- Discovers devices on a network.
+
+nmap -p 1-65535 192.168.1.1
+- Scans all ports.
+
+nmap -sV 192.168.1.1
+- Detects services and versions.
+
+nmap -O 192.168.1.1
+- Detects the operating system.
+
+nmap -oX scan_results.xml 192.168.1.0/24
+- Saves scan results in XML format.
+
+sudo apt install mrtg
+- Installs MRTG.
+
+cfgmaker public@192.168.1.1 > /etc/mrtg.cfg
+- Generates MRTG configuration.
+
+indexmaker /etc/mrtg.cfg > /var/www/html/mrtg/index.html
+- Generates the MRTG HTML index file.
+--------------------------------------------------
+NOTE: The IP addresses used in the commands (192.168.1.0/24 and 192.168.1.1) are examples. Replace them with the appropriate IP addresses of the network and devices you are authorized to scan.
+MRTG requires SNMP-enabled network devices to collect traffic information.
