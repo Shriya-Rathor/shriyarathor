@@ -28,9 +28,6 @@ STEP 5: Check that the Telnet server is running.
 For Ubuntu 24.04/26.04:
 systemctl status inetutils-inetd --no-pager
 
-For Ubuntu 22.04:
-systemctl status openbsd-inetd --no-pager
-
 STEP 6: Check whether TCP port 23 is listening.
 Command: sudo ss -tlnp | grep ':23'
 
