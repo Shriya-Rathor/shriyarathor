@@ -19,9 +19,7 @@ sudo sed -i 's/^#<off># telnet/telnet/' /etc/inetd.conf
 
 Restart the Internet super-server:
 sudo systemctl restart inetutils-inetd
-
-For Ubuntu 22.04, use the openbsd-inetd service instead:
-sudo systemctl restart openbsd-inetd
+sudo systemctl status inetutils-inetd
 
 NOTE: Use the service name that exists on the Ubuntu computer. If unsure, check with:
 systemctl list-unit-files | grep -E 'inetd'
