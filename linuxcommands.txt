@@ -1,0 +1,112 @@
+Expt. No. 2
+Basic Networking Commands in Linux
+Linux provides a suite of networking commands that are essential for troubleshooting and managing
+network connections. Here's a brief overview of some common commands:
+
+1. ping
+ - Used to test the reachability of a host and measure the round-trip time for messages sent from
+the originating host to a destination computer.
+ ping <hostname or IP>
+ Example:
+ ping google.com
+
+2. traceroute (or `tracert` in Windows):
+ - Traces the route that packets take to a network host.
+ traceroute <hostname or IP>
+ Example:
+ traceroute google.com
+
+3. nslookup
+ - Queries Internet domain name servers to find IP addresses associated with a domain name.
+ nslookup <domain>
+ Example:
+ nslookup google.com
+
+4. netstat
+ - Displays network connections, routing tables, interface statistics, masquerade connections, and
+multicast memberships.
+ netstat
+ To view all listening ports:
+ netstat -tuln
+
+5. arp
+ - Displays and modifies the IP-to-Physical address translation tables used by the Address Resolution
+Protocol (ARP).
+ arp -a
+ To delete an ARP entry:
+
+ arp -d <hostname>
+
+6. rarp
+ - Reverse Address Resolution Protocol, used to request an IP address from a gateway server based
+on the MAC address. Often replaced by DHCP.
+ rarp -a
+
+7. ip
+ - A powerful tool for managing network interfaces, routing tables, and tunnels.
+ To show IP addresses:
+ ip addr show
+ To display routing table:
+ ip route show
+
+8. ifconfig (deprecated, replaced by `ip` command in most distributions):
+ - Configures network interfaces.
+ To display all network interfaces:
+
+ ifconfig
+ To bring an interface up:
+
+ ifconfig <interface> up
+ Example:
+ ifconfig eth0 up
+
+9. dig
+ - DNS lookup utility, provides more detailed information than `nslookup`.
+ dig <domain>
+ Example:
+
+ dig google.com
+
+10. route
+ - Displays and manipulates the IP routing table.
+ To display the routing table:
+ route -n
+ To add a default gateway:
+
+ sudo route add default gw <gateway IP>
+
+
+Examples and Use Cases
+
+1. Checking Connectivity with `ping`
+ping 8.8.8.8
+
+2. Tracing Route with `traceroute`
+traceroute google.com
+
+3. DNS Lookup with `nslookup`
+nslookup example.com
+
+4. Viewing Network Connections with `netstat`
+netstat -tuln
+
+5. Displaying ARP Table with `arp`
+arp -a
+
+6. Viewing Interface Configurations with `ip’
+ip addr show
+
+7. Bringing Up an Interface with `ifconfig
+sudo ifconfig eth0 up
+
+8. Performing a DNS Lookup with `dig
+dig example.com
+
+9. Viewing the Routing Table with `route`
+route -n
+
+Summary
+These commands are essential tools for network troubleshooting and management in a Linux
+environment. They allow you to verify network connectivity, inspect network configurations,
+perform DNS lookups, and more. Understanding and using these commands can significantly
+enhance your ability to diagnose and resolve network issues
