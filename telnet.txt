@@ -1,0 +1,79 @@
+STEP 1: Open the Ubuntu Terminal.
+Press Ctrl + Alt + T.
+
+STEP 2: Update the package list.
+Command: sudo apt update
+
+STEP 3: Install the Telnet client and server.
+Command: sudo apt install telnet telnetd -y
+
+The telnet package provides the client command. The telnetd package provides the server.
+
+STEP 4: Enable the Telnet server.
+
+For Ubuntu 24.04 and 26.04, first back up the inetd configuration:
+sudo cp /etc/inetd.conf /etc/inetd.conf.bak
+
+Enable the Telnet entry in the configuration file:
+sudo sed -i 's/^#<off># telnet/telnet/' /etc/inetd.conf
+
+Restart the Internet super-server:
+sudo systemctl restart inetutils-inetd
+
+For Ubuntu 22.04, use the openbsd-inetd service instead:
+sudo systemctl restart openbsd-inetd
+
+NOTE: Use the service name that exists on the Ubuntu computer. If unsure, check with:
+systemctl list-unit-files | grep -E 'inetd'
+
+STEP 5: Check that the Telnet server is running.
+For Ubuntu 24.04/26.04:
+systemctl status inetutils-inetd --no-pager
+
+For Ubuntu 22.04:
+systemctl status openbsd-inetd --no-pager
+
+STEP 6: Check whether TCP port 23 is listening.
+Command: sudo ss -tlnp | grep ':23'
+
+Expected result: an entry showing LISTEN and local port 23, for example 0.0.0.0:23 or :::23.
+
+STEP 7: Find the server computer's IP address.
+Command: hostname -I
+
+Note the server's LAN IP address. On a two-computer setup, both computers should be connected to the same lab network.
+
+STEP 8: Establish a Telnet connection.
+
+A. To test on the same computer (localhost), run:
+telnet 127.0.0.1 23
+B. To connect from another computer, run this on the client computer:
+telnet SERVER_IP 23
+
+Replace SERVER_IP with the server computer's actual LAN IP address. Port 23 is the default Telnet port, so the command can also be written as:
+telnet SERVER_IP
+
+STEP 9: Log in to the remote computer.
+When the connection succeeds, a login prompt appears. Enter a normal Ubuntu user's username and password for the server computer. Password characters may not appear while typing; this is normal.
+
+STEP 10: Perform operations in the remote terminal.
+Run these commands after logging in:
+whoami: Displays the username of the remote user.
+hostname: Displays the remote computer's host name.
+pwd: Displays the current working directory on the remote computer.
+ls: Lists files and directories in the current directory.
+
+STEP 11: End the Telnet session.
+Command: exit
+
+This closes the remote login session and returns to the local terminal.
+
+6. TELNET CONTROL FUNCTIONS
+1. Interrupt Process (IP): Interrupts or terminates a process running on the remote computer. The manual associates this with Ctrl + C.
+2. Abort Output (AO): Suppresses the transmission/display of remote process output.
+3. Are You There (AYT): Requests a visible response to check whether the connection and remote process are responding.
+4. Erase Character (EC): Deletes the immediately preceding character.
+5. Erase Line (EL): Deletes the current line of input.
+
+7. PORT NUMBER
+Telnet uses TCP port number 23 by default.
